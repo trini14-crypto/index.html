@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Bestie! ✨🍓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #FFF0F4;
+      --soft-pink: #FFD6E3;
+      --strawberry-pink: #FF8BA7;
+      --bright-pink: #FF5E88;
+      --dark-pink: #C44365;
+      --cream: #FFFDF9;
+      --pastel-yellow: #FFF1A8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-pink);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 214, 227, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 214, 227, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.6) 0%, transparent 60%);
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle background whimsical doodles */
+    .bg-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+      overflow: hidden;
+    }
+
+    .bg-icon {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    /* Interactive Tap Area (Entire Screen) */
+    .tap-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    /* App Container */
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 3;
+      pointer-events: none; /* Let clicks pass through to tap-overlay, except buttons */
+    }
+
+    /* Header Styling */
+    header {
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+      pointer-events: auto;
+    }
+
+    .ribbon-banner {
+      background: linear-gradient(135deg, #FFB8CE, var(--strawberry-pink));
+      color: #FFF;
+      font-family: 'Fredoka', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 25px;
+      display: inline-block;
+      box-shadow: 0 6px 16px rgba(255, 117, 154, 0.25);
+      position: relative;
+      border: 3px solid #FFF;
+      letter-spacing: 0.5px;
+      animation: ribbonBob 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes ribbonBob {
+      0% { transform: translateY(0) rotate(-1deg); }
+      100% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    .ribbon-banner::before, .ribbon-banner::after {
+      content: "🎀";
+      position: absolute;
+      font-size: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ribbon-banner::before { left: -14px; }
+    .ribbon-banner::after { right: -14px; }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--dark-pink);
+      margin-top: 10px;
+      font-weight: 600;
+      text-shadow: 0 1px 1px #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream);
+      border: 2px solid var(--soft-pink);
+      color: var(--bright-pink);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 15px;
+      margin-top: 10px;
+      box-shadow: 0 3px 8px rgba(255, 139, 167, 0.12);
+    }
+
+    /* Main Squishy / Gift Area */
+    .squishy-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    /* The Squishy Gift Box */
+    .gift-squishy {
+      width: 160px;
+      height: 160px;
+      cursor: pointer;
+      position: relative;
+      pointer-events: auto;
+      transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 8px 16px rgba(255, 117, 154, 0.22));
+    }
+
+    .gift-squishy svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tap Indicator / Prompt */
+    .tap-prompt {
+      font-family: 'Fredoka', cursive;
+      font-size: 0.9rem;
+      color: var(--bright-pink);
+      background: #FFEBF1;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-top: 12px;
+      border: 1.5px dashed var(--strawberry-pink);
+      animation: pulse 1.8s infinite;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Wish Card */
+    .wish-card {
+      width: 100%;
+      background: var(--cream);
+      border: 3px solid var(--soft-pink);
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 24px rgba(255, 139, 167, 0.15);
+      position: relative;
+      margin-top: 15px;
+      min-height: 125px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transform: scale(0.95);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;
+    }
+
+    .wish-card.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .wish-number {
+      font-family: 'Fredoka', cursive;
+      font-size: 0.85rem;
+      color: var(--bright-pink);
+      background: #FFEBF1;
+      padding: 3px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .wish-text {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #5D3E4B;
+      font-weight: 600;
+    }
+
+    /* Floating Tap Particle Effects */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 10;
+      animation: scatter 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes scatter {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Big Cute Tap Button */
+    .action-btn {
+      width: 100%;
+      background: linear-gradient(to bottom, #FF82A4, #FF5580);
+      color: #FFF;
+      border: 3px solid #FFF;
+      padding: 15px;
+      border-radius: 20px;
+      font-family: 'Fredoka', cursive;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 85, 128, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.1s, box-shadow 0.2s;
+      pointer-events: auto;
+      margin-top: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 3px 8px rgba(255, 85, 128, 0.25);
+    }
+
+    /* Footer / Sweet Note */
+    footer {
+      width: 100%;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9E7382;
+      font-weight: 600;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sweet-quote {
+      color: var(--bright-pink);
+      font-style: italic;
+    }
+
+    /* Audio Mute Button */
+    .sound-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid var(--soft-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      font-size: 1rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio elements using clean synth sounds via Web Audio API, fallbacks -->
+  <button class="sound-toggle" id="soundToggle" onclick="toggleSound(event)">🔊</button>
+
+  <!-- Tap Overlay capturing clicks anywhere on the screen -->
+  <div class="tap-overlay" id="tapOverlay" onclick="handleTap(event)"></div>
+
+  <!-- Background decorative floating elements -->
+  <div class="bg-elements" id="bgElements"></div>
+
+  <!-- Main Mobile Interface -->
+  <div class="app-container">
+    
+    <header>
+      <div class="ribbon-banner">HAPPY BIRTHDAY, BESTIE! ✨</div>
+      <div class="subtitle">
+        <span>🍓</span> Tap anywhere on screen to open a bestie wish! <span>🎀</span>
+      </div>
+      <div class="counter-pill">
+        <span>🎁</span> Wishes Opened: <span id="wishCounter">0</span> / 40
+      </div>
+    </header>
+
+    <div class="squishy-stage">
+      <!-- Squishy Birthday Gift Box SVG -->
+      <div class="gift-squishy" id="squishyGift">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shadow -->
+          <ellipse cx="60" cy="106" rx="36" ry="7" fill="#FFC9D8" opacity="0.6"/>
+          
+          <!-- Box Base -->
+          <rect x="25" y="48" width="70" height="52" rx="14" fill="#FF8BA7" stroke="#FF537A" stroke-width="4"/>
+          <!-- Lid -->
+          <rect x="20" y="36" width="80" height="18" rx="7" fill="#FFA5BD" stroke="#FF537A" stroke-width="4"/>
+          
+          <!-- Ribbons -->
+          <rect x="52" y="36" width="16" height="64" fill="#FFF2BC" stroke="#E6B83B" stroke-width="2.5"/>
+          <rect x="20" y="44" width="80" height="4" fill="#FFF2BC" opacity="0.9"/>
+          
+          <!-- Fluffy Ribbon Bow -->
+          <!-- Left loop -->
+          <path d="M54,38 C32,22 36,4 55,24 Z" fill="#FFF2BC" stroke="#E6B83B" stroke-width="3"/>
+          <circle cx="48" cy="22" r="3" fill="#FFD54F" opacity="0.8"/>
+          <!-- Right loop -->
+          <path d="M66,38 C88,22 84,4 65,24 Z" fill="#FFF2BC" stroke="#E6B83B" stroke-width="3"/>
+          <circle cx="72" cy="22" r="3" fill="#FFD54F" opacity="0.8"/>
+          <!-- Ribbon Center Knot -->
+          <rect x="50" y="24" width="20" height="15" rx="6" fill="#FFF2BC" stroke="#E6B83B" stroke-width="3"/>
+          
+          <!-- Ribbon Tails -->
+          <path d="M42,38 L30,55 L40,55 Z" fill="#FFF2BC" stroke="#E6B83B" stroke-width="2"/>
+          <path d="M78,38 L90,55 L80,55 Z" fill="#FFF2BC" stroke="#E6B83B" stroke-width="2"/>
+
+          <!-- Kawaii Face on Box -->
+          <!-- Eyes -->
+          <circle cx="46" cy="68" r="3.5" fill="#5D3E4B"/>
+          <circle cx="74" cy="68" r="3.5" fill="#5D3E4B"/>
+          <!-- Cheeks -->
+          <ellipse cx="39" cy="73" rx="4.5" ry="3" fill="#FF537A" opacity="0.5"/>
+          <ellipse cx="81" cy="73" rx="4.5" ry="3" fill="#FF537A" opacity="0.5"/>
+          <!-- Smile -->
+          <path d="M57,71 Q60,74 63,71" fill="none" stroke="#5D3E4B" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Sparkles -->
+          <path d="M28,62 L30,58 L32,62 L30,66 Z" fill="#FFF"/>
+          <path d="M92,65 L94,61 L96,65 L94,69 Z" fill="#FFF"/>
+        </svg>
+      </div>
+
+      <div class="tap-prompt">✨ TAP ME! ✨</div>
+
+      <!-- Whimsical Wish Card -->
+      <div class="wish-card" id="wishCard">
+        <div class="wish-number" id="wishNumber">Wish #1</div>
+        <div class="wish-text" id="wishText">Tap anywhere to unwrap your first birthday wish! 💖</div>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <button class="action-btn" id="actionBtn" onclick="handleTap(event)">
+      <span>💝</span> TAP FOR A WISH! <span>✨</span>
+    </button>
+
+    <footer>
+      <div class="sweet-quote">"You're the strawberry to my shortcake! 🍓"</div>
+      <div>Made with love for my favorite human on earth • Keep tapping!</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Over 40 heartwarming, nostalgic, funny, and cutesy wishes
+    const wishes = [
+      "To my forever partner-in-crime: May your day be as sparkling, funny, and beautiful as you are! Love you to the moon and back! 🎂💕",
+      "Happy Birthday to the human who knows all my secrets and still chooses to be seen with me in public! 🙈💖",
+      "Thank you for being the person I can text 47 times in a row without feeling annoying. You are stuck with me forever! 📱✨",
+      "Wishing the absolute sweetest birthday to the girl who makes every ordinary day feel like an adventure! 🍓🍰",
+      "May your day be filled with iced coffee, good vibes, zero stress, and endless treats! ☕✨",
+      "If friends were flowers, I'd pick you every single time! Have the most magical day, bestie! 🌸💐",
+      "I hope your birthday cake is half as sweet as you are (and that's saying a lot!). Happy Birthday! 🧁💝",
+      "To the one who always answers my late-night calls and hypes up my worst outfits—you are a real one! 👯‍♀️🔥",
+      "Sending you the biggest, squishiest birthday hug! Can't wait to celebrate you today and always! 🧸🎀",
+      "Happy Birthday to the only person who understands my exact brand of weirdness! 🛸💞",
+      "May this year bring you all the love, laughter, success, and tiny moments of joy you deserve! 🌟🎈",
+      "Happy Birthday! I'm so grateful for every late-night talk, inside joke, and memory we've made. Here's to 1,000 more! 🥂✨",
+      "You bring so much sunshine into my life. Never stop glowing, birthday girl! ☀️💛",
+      "Reminder: You are smart, beautiful, capable, hilarious, and deeply loved. Don't ever forget it! 👑🌸",
+      "Here's to another year of laughing at things nobody else understands! 😂💕",
+      "May all your birthday wishes come true—especially the secret ones! 🤫✨",
+      "Happy Birthday to my favorite therapist, stylist, comedian, and soulmate all in one! 🎀🧁",
+      "I love you more than iced matcha, sleeping in, and sweet treats combined! 🍵💖",
+      "You are the sprinkles on my cupcake, the star on my tree, and the best friend anyone could ever ask for! 🧁🌟",
+      "May today be filled with everything that makes you smile, from cute puppies to extra cake! 🐶🍰",
+      "Happy Birthday! You make the world a warmer, kinder, and much more fun place to be! 🌍✨",
+      "Cheers to another trip around the sun with my favorite copilot! 🚀💖",
+      "You deserve the biggest birthday crown today! Treat yourself like the queen you are! 👑🍓",
+      "Even if we're old and wrinkly one day, we're still going to be matching and being chaotic together! 👵👵💕",
+      "Happy Birthday! May your day have 0% drama and 100% cake, laughter, and joy! 🎂✨",
+      "Thank you for being my unshakeable safe space. I don't know what I'd do without you! 🫂🌸",
+      "Happy Birthday to the star of my camera roll and the keeper of my heart! 📸💝",
+      "May you be blessed with good hair days, amazing food, and endless reasons to smile today! 💇‍♀️✨",
+      "To the sweetest friend in the universe: I hope your day is as magical as a shooting star! 🌠💕",
+      "Happy Birthday! Let's eat way too much food and make some more unforgettable memories! 🍕🎉",
+      "You deserve a lifetime of happiness, good health, and sweet surprises. Happy Birthday! 🎁💗",
+      "No matter how busy life gets, you will always be my number one. Happy Birthday, soul sister! 👯‍♀️✨",
+      "Wishing you a year that feels as warm as a cozy blanket and as sweet as strawberries! 🍓🧸",
+      "Thank you for always being the voice of reason (or joining in on the bad decisions)! 😇😈💕",
+      "You're not getting older, you're just leveling up in cuteness! Happy Birthday! 🎮🧁",
+      "May your day be so lovely that you can't help but smile all day long! 😊🌸",
+      "Happy Birthday! I hope you get spoiled rotten today, because nobody deserves it more! 🎁💖",
+      "If I could gift you the world, I would! But for now, here are 40 endless wishes and all my love! 💌✨",
+      "May the year ahead be your brightest, happiest, and most peaceful chapter yet! 📖🌟",
+      "Happy Birthday, my forever bestie! Forever and ever, no matter what! 💖🔒✨"
+    ];
+
+    let currentWishIndex = -1;
+    let wishesOpened = 0;
+    const openedSet = new Set();
+    let soundEnabled = true;
+
+    // Background Elements Generator (stars, strawberries, ribbons, clouds, squishies)
+    const elementsList = [
+      { text: "🍓", size: "1.5rem" },
+      { text: "⭐", size: "1.2rem" },
+      { text: "🎀", size: "1.4rem" },
+      { text: "✨", size: "1.1rem" },
+      { text: "☁️", size: "1.6rem" },
+      { text: "🧸", size: "1.5rem" },
+      { text: "🍰", size: "1.3rem" },
+      { text: "🌸", size: "1.3rem" },
+      { text: "🎈", size: "1.4rem" },
+      { text: "💖", size: "1.2rem" },
+      { text: "🌟", size: "1.2rem" }
+    ];
+
+    const bgContainer = document.getElementById("bgElements");
+    for (let i = 0; i < 24; i++) {
+      const el = elementsList[Math.floor(Math.random() * elementsList.length)];
+      const div = document.createElement("div");
+      div.className = "bg-icon";
+      div.innerText = el.text;
+      div.style.fontSize = el.size;
+      div.style.left = `${Math.random() * 92 + 4}%`;
+      div.style.top = `${Math.random() * 92 + 4}%`;
+      div.style.animationDelay = `${Math.random() * 4}s`;
+      div.style.animationDuration = `${5 + Math.random() * 4}s`;
+      bgContainer.appendChild(div);
+    }
+
+    // Audio sound generator using Web Audio API (Cutesy Pop & Ding chime)
+    let audioCtx = null;
+    function playCuteSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // Play brief sparkling ding chords
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+          
+          gain.gain.setValueAtTime(0.12, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.35);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 0.4);
+        });
+      } catch (e) {
+        console.log("Audio play deferred until user gesture.");
+      }
+    }
+
+    function toggleSound(e) {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggle");
+      btn.innerText = soundEnabled ? "🔊" : "🔇";
+    }
+
+    // Handle Tap Everywhere
+    function handleTap(e) {
+      // Audio cue
+      playCuteSound();
+
+      // Get click coordinates for scatter particle effect
+      const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
+      const y = e.clientY || (e.touches && e.touches[0].clientY) || window.innerHeight / 2;
+
+      createTapParticles(x, y);
+
+      // Squish animation on the gift box
+      const squishy = document.getElementById("squishyGift");
+      squishy.style.transform = "scale(1.25, 0.75)";
+      setTimeout(() => {
+        squishy.style.transform = "scale(0.9, 1.15)";
+        setTimeout(() => {
+          squishy.style.transform = "scale(1)";
+        }, 120);
+      }, 100);
+
+      // Get next wish
+      getNextWish();
+    }
+
+    function getNextWish() {
+      let nextIndex;
+      if (openedSet.size >= wishes.length) {
+        // If all 40 are viewed, pick randomly or loop back
+        nextIndex = Math.floor(Math.random() * wishes.length);
+      } else {
+        // Sequential/random unique pick
+        do {
+          nextIndex = Math.floor(Math.random() * wishes.length);
+        } while (openedSet.has(nextIndex));
+        openedSet.add(nextIndex);
+        wishesOpened = openedSet.size;
+        document.getElementById("wishCounter").innerText = wishesOpened;
+      }
+
+      const card = document.getElementById("wishCard");
+      const numLabel = document.getElementById("wishNumber");
+      const textLabel = document.getElementById("wishText");
+
+      // Cute transition effect
+      card.classList.remove("show");
+      
+      setTimeout(() => {
+        numLabel.innerText = `🌸 Wish #${nextIndex + 1} 🌸`;
+        textLabel.innerText = wishes[nextIndex];
+        card.classList.add("show");
+      }, 150);
+    }
+
+    // Scatter colorful particles on tap
+    const particleSymbols = ["✨", "💖", "🍓", "🌸", "⭐", "🎀", "🧸", "🍰", "🎈"];
+    function createTapParticles(x, y) {
+      const count = 10;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.innerText = particleSymbols[Math.floor(Math.random() * particleSymbols.length)];
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 80;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        const rot = (Math.random() - 0.5) * 180;
+
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.setProperty("--dx", `${dx}px`);
+        p.style.setProperty("--dy", `${dy}px`);
+        p.style.setProperty("--rot", `${rot}deg`);
+
+        document.body.appendChild(p);
+
+        setTimeout(() => {
+          p.remove();
+        }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>
